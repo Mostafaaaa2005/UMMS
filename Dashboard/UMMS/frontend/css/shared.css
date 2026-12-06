@@ -1,0 +1,137 @@
+/* UMMS / Campus Operations — shared components
+   NOTE: If the team already committed shared.css, merge only what is missing
+   (app header, .btn variants, .status badges) instead of overwriting it. */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: var(--font-family);
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+
+h1, h2, h3, p, ul { margin: 0; }
+ul { padding: 0; list-style: none; }
+a { color: var(--color-teal); }
+
+:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+
+.page {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: var(--space-5) var(--space-3) var(--space-6);
+}
+
+.meta { font-size: 13px; color: var(--color-muted-strong); }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  min-height: 42px;
+  padding: 0 var(--space-3);
+  font: 600 15px/1 var(--font-family);
+  text-decoration: none;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background-color .15s ease, border-color .15s ease;
+}
+.btn svg { width: 18px; height: 18px; stroke-width: 2; }
+
+.btn-accent { background: var(--color-amber); color: var(--color-navy); }
+.btn-accent:hover { background: #F0B25A; }
+
+.btn-primary { background: var(--color-navy); color: #fff; }
+.btn-primary:hover { background: #20394C; }
+
+.btn-ghost {
+  background: transparent;
+  color: inherit;
+  border-color: rgba(255, 255, 255, 0.35);
+  min-height: 36px;
+  padding: 0 var(--space-2);
+  font-size: 14px;
+}
+.btn-ghost:hover { background: rgba(255, 255, 255, 0.1); }
+
+/* ---------- App header (used by all post-login pages) ---------- */
+.app-header { background: var(--color-navy); color: #fff; }
+.app-header__inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 var(--space-3);
+  min-height: 64px;
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 700;
+  letter-spacing: .02em;
+  line-height: 1.2;
+}
+.brand svg { width: 24px; height: 24px; stroke-width: 1.75; color: var(--color-amber); }
+.brand small { display: block; font-weight: 400; font-size: 12px; color: #B9C4CB; letter-spacing: 0; }
+
+.app-nav { display: flex; gap: var(--space-1); margin-right: auto; }
+.app-nav a {
+  padding: 22px var(--space-2) 19px;
+  color: #C9D2D8;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  border-bottom: 3px solid transparent;
+  transition: color .15s ease;
+}
+.app-nav a:hover { color: #fff; }
+.app-nav a[aria-current="page"] { color: #fff; border-bottom-color: var(--color-amber); }
+.app-nav a:focus-visible { box-shadow: inset var(--focus-ring); }
+
+.app-user { display: flex; align-items: center; gap: var(--space-2); font-size: 14px; color: #D8DFE4; }
+
+@media (max-width: 720px) {
+  .page { padding: var(--space-3) var(--space-2) var(--space-5); }
+  .app-header__inner { flex-wrap: wrap; gap: 0 var(--space-2); padding: 0 var(--space-2); }
+  .brand { min-height: 56px; }
+  .app-user { margin-left: auto; min-height: 56px; }
+  .app-user #userName { display: none; }
+  .app-nav { order: 3; width: 100%; margin: 0; overflow-x: auto; }
+  .app-nav a { padding: 12px var(--space-2) 10px; white-space: nowrap; }
+}
+
+/* ---------- Status badges (text + icon + restrained colour) ---------- */
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+  border-radius: var(--radius-sm);
+}
+.status svg { width: 14px; height: 14px; stroke-width: 2.25; }
+
+.status--pending       { background: var(--color-amber-soft); color: #6B4A0E; }
+.status--clarification { background: var(--color-amber);      color: var(--color-navy); }
+.status--accepted      { background: var(--color-teal-soft);  color: #0F4A48; }
+.status--completed     { background: var(--color-navy);       color: #fff; }
+.status--rejected      { background: #F3E1DD;                 color: #7A2B1E; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}

@@ -1,0 +1,34 @@
+/* UMMS / Campus Operations — shared design tokens
+   NOTE: If the team already committed variables.css, keep theirs and delete this file. */
+:root {
+  /* Palette (from the design PDF) */
+  --color-navy: #172B3A;
+  --color-teal: #176B68;
+  --color-amber: #E9A23B;
+  --color-bg: #F4F3EF;
+  --color-surface: #FFFFFF;
+  --color-text: #252C32;
+  --color-muted: #84919A;
+
+  /* Derived helpers */
+  --color-muted-strong: #5B6A75;   /* readable secondary text on light backgrounds */
+  --color-line: #DDDAD0;
+  --color-teal-soft: #DCEFEE;
+  --color-amber-soft: #FBEFD6;
+  --color-error: #B3402F;
+
+  /* Typography */
+  --font-family: "Inter", Arial, sans-serif;
+
+  /* 8px spacing rhythm */
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-5: 40px;
+  --space-6: 48px;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --focus-ring: 0 0 0 3px rgba(23, 107, 104, 0.45);
+}

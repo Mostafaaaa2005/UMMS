@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create Maintenance Request · UMMS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/shared.css">
+  <link rel="stylesheet" href="../css/pages/create-request.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar__inner">
+      <a class="brand" href="../../Dashboard/UMMS/frontend/pages/dashboard.html">UMMS · CAMPUS OPERATIONS</a>
+      <nav class="nav" aria-label="Main">
+        <a href="../../Dashboard/UMMS/frontend/pages/dashboard.html"><i data-lucide="layout-dashboard"></i>Dashboard</a>
+        <a href="create-request.html" aria-current="page"><i data-lucide="plus-circle"></i>New Request</a>
+        <a href="../../MyRequests/pageone.html"><i data-lucide="list-checks"></i>My Requests</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="cr">
+    <aside class="cr__intro">
+      <p class="eyebrow">Maintenance request</p>
+      <h1>Report a problem on campus</h1>
+      <p class="lead">Tell us where it is and what is wrong. The Maintenance Manager reviews every request and confirms the final category and priority.</p>
+      <ol class="steps" aria-label="What happens next">
+        <li><strong>You submit</strong><span>Status starts as <em>Pending Review</em>.</span></li>
+        <li><strong>Manager reviews</strong><span>Category and priority are confirmed.</span></li>
+        <li><strong>You track it</strong><span>Follow progress in My Requests.</span></li>
+      </ol>
+    </aside>
+
+    <section class="cr__panel" aria-labelledby="form-title">
+      <h2 id="form-title" class="visually-hidden">Maintenance request form</h2>
+
+      <div id="demo-banner" class="demo" role="note" hidden><i data-lucide="flask-conical"></i><span><strong>Demo mode.</strong> Requests are saved in this browser only; they are not sent to a server.</span></div>
+
+      <div id="form-alert" class="alert" role="alert" tabindex="-1" hidden></div>
+
+      <form id="request-form" novalidate>
+        <fieldset class="group">
+          <legend><span class="num">1</span>Location</legend>
+          <div class="grid">
+            <div class="field">
+              <label class="label" for="building">Building <span class="req" aria-hidden="true">*</span></label>
+              <input class="input" id="building" name="building" type="text" autocomplete="off" maxlength="80" aria-describedby="building-err" required>
+              <p class="error" id="building-err" hidden></p>
+            </div>
+            <div class="field">
+              <label class="label" for="floor">Floor <span class="opt">(if applicable)</span></label>
+              <input class="input" id="floor" name="floor" type="text" autocomplete="off" maxlength="20" aria-describedby="floor-err">
+              <p class="error" id="floor-err" hidden></p>
+            </div>
+            <div class="field">
+              <label class="label" for="room">Room / Lab <span class="opt">(if applicable)</span></label>
+              <input class="input" id="room" name="room" type="text" autocomplete="off" maxlength="40" aria-describedby="room-err">
+              <p class="error" id="room-err" hidden></p>
+            </div>
+            <div class="field">
+              <label class="label" for="equipmentName">Affected asset / equipment <span class="opt">(optional)</span></label>
+              <input class="input" id="equipmentName" name="equipmentName" type="text" autocomplete="off" maxlength="120" aria-describedby="equipmentName-err">
+              <p class="error" id="equipmentName-err" hidden></p>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="group">
+          <legend><span class="num">2</span>The problem</legend>
+          <div class="field">
+            <label class="label" for="suggestedCategory">Suggested category <span class="req" aria-hidden="true">*</span></label>
+            <select class="input" id="suggestedCategory" name="suggestedCategory" aria-describedby="category-hint suggestedCategory-err" required>
+              <option value="">Select a category…</option>
+            </select>
+            <p class="hint" id="category-hint">The manager confirms the final category.</p>
+            <p class="error" id="suggestedCategory-err" hidden></p>
+          </div>
+          <div class="field">
+            <label class="label" for="description">Problem description <span class="req" aria-hidden="true">*</span></label>
+            <textarea class="input" id="description" name="description" maxlength="1000" aria-describedby="description-hint description-err" required></textarea>
+            <div class="row">
+              <p class="hint" id="description-hint">Describe the fault you see and how it affects use of the space.</p>
+              <p class="hint count" id="description-count" aria-live="off">0 / 1000</p>
+            </div>
+            <p class="error" id="description-err" hidden></p>
+          </div>
+        </fieldset>
+
+        <fieldset class="group group--optional">
+          <legend><span class="num">3</span>Optional details</legend>
+          <div class="field" role="radiogroup" aria-labelledby="prio-label" aria-describedby="priority-err">
+            <span class="label" id="prio-label">Suggested priority <span class="opt">(optional)</span></span>
+            <div class="seg" id="priority-options"></div>
+            <p class="hint" id="priority-hint">Your suggestion only — the final priority is set during review.</p>
+            <p class="error" id="priority-err" hidden></p>
+          </div>
+
+          <div class="field">
+            <label class="label" for="attachment">Photo or document <span class="opt">(optional)</span></label>
+            <input class="input file" id="attachment" name="attachment" type="file" accept=".jpg,.jpeg,.png,.pdf" aria-describedby="attachment-hint attachment-err">
+            <p class="hint" id="attachment-hint">JPG, PNG or PDF, up to 5 MB.</p>
+            <p class="error" id="attachment-err" hidden></p>
+          </div>
+        </fieldset>
+
+        <div class="actions">
+          <a class="btn btn--secondary" href="../../Dashboard/UMMS/frontend/pages/dashboard.html">Cancel</a>
+          <button class="btn btn--primary" id="submit-btn" type="submit">
+            <i data-lucide="send"></i><span class="btn__text">Submit request</span>
+          </button>
+        </div>
+      </form>
+
+      <div id="success" class="success" hidden tabindex="-1">
+        <i data-lucide="check-circle-2" class="success__icon"></i>
+        <h2>Request submitted</h2>
+        <p>Your request <strong id="success-id"></strong> was received.</p>
+        <p>Status: <span class="status" id="success-status">Pending Review</span></p>
+        <p class="demo-note" id="demo-note" hidden>Demo mode: this request was saved in this browser only, not sent to a server.</p>
+        <div class="actions actions--start">
+          <a class="btn btn--primary" id="go-details" href="../../MyRequests/pageone.html">View request details</a>
+          <a class="btn btn--secondary" href="../../MyRequests/pageone.html">Go to My Requests</a>
+          <button class="btn btn--secondary" type="button" id="new-another">Submit another</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script src="../../demo-data.js"></script>
+  <script src="../js/pages/create-request.js"></script>
+</body>
+</html>

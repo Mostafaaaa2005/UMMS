@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard · UMMS Campus Operations</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Shared styles are imported, not redesigned -->
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/shared.css">
+  <!-- Page-specific styles -->
+  <link rel="stylesheet" href="../css/pages/dashboard.css">
+</head>
+<body>
+
+  <header class="app-header">
+    <div class="app-header__inner">
+      <a class="brand" href="dashboard.html">
+        <i data-lucide="building-2" aria-hidden="true"></i>
+        <span>UMMS<small>Campus Operations</small></span>
+      </a>
+
+      <nav class="app-nav" aria-label="Main">
+        <a href="dashboard.html" aria-current="page">Dashboard</a>
+        <a href="../../../../CreateRequestSource/pages/create-request.html">Create request</a>
+        <a href="../../../../MyRequests/pageone.html">My requests</a>
+      </nav>
+
+      <div class="app-user">
+        <span id="userName"></span>
+        <button type="button" class="btn btn-ghost" id="logoutBtn">Sign out</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+
+    <section class="welcome">
+      <div>
+        <p class="meta" id="todayLabel"></p>
+        <h1 id="welcomeTitle">Welcome back</h1>
+        <p class="welcome__lede">Track your maintenance requests or report a new problem on campus.</p>
+      </div>
+      <a class="btn btn-accent" href="../../../../CreateRequestSource/pages/create-request.html">
+        <i data-lucide="plus" aria-hidden="true"></i>
+        Create request
+      </a>
+    </section>
+
+    <!-- Loading / error messages appear here -->
+    <div id="state" class="state" role="status" aria-live="polite">Loading your requests…</div>
+
+    <div id="content" hidden>
+
+      <section class="overview">
+        <div class="focus" aria-labelledby="focusTitle">
+          <h2 id="focusTitle" class="focus__label">Requests in progress</h2>
+          <p class="focus__number" id="openCount">0</p>
+          <p class="focus__text" id="focusText"></p>
+
+          <div class="spread" id="spreadBar" role="img"></div>
+          <ul class="spread-legend" id="spreadLegend"></ul>
+        </div>
+
+        <aside class="attention" id="attention" aria-labelledby="attentionTitle"></aside>
+      </section>
+
+      <section class="recent" aria-labelledby="recentTitle">
+        <div class="section-head">
+          <h2 id="recentTitle">Recent requests</h2>
+          <a href="../../../../MyRequests/pageone.html" class="link-all">View all requests</a>
+        </div>
+        <ul class="req-list" id="recentList"></ul>
+      </section>
+
+    </div>
+  </main>
+
+  <script src="https://unpkg.com/lucide@0.383.0/dist/umd/lucide.min.js"></script>
+  <script src="../../../../demo-data.js"></script>
+  <script src="../js/pages/dashboard.js"></script>
+</body>
+</html>

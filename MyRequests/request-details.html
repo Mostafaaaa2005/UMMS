@@ -1,0 +1,49 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Request Details | Campus Operations</title>
+  <link rel="stylesheet" href="requests.css">
+  <script src="../demo-data.js"></script>
+  <script src="requests.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap brand-row">
+      <a class="brand" href="../Dashboard/UMMS/frontend/pages/dashboard.html"><span class="monogram">UM</span><div>Campus Operations<small>University Maintenance Management System</small></div></a>
+      <nav class="app-nav" aria-label="Main">
+        <a href="../Dashboard/UMMS/frontend/pages/dashboard.html">Dashboard</a>
+        <a href="../CreateRequestSource/pages/create-request.html">Create request</a>
+        <a href="pageone.html" aria-current="page">My requests</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap" id="details">
+    <a class="back" href="pageone.html">← Back to My Requests</a>
+    <div class="intro">
+      <h1>Request Details</h1>
+    </div>
+    <div id="request-content" class="detail-grid" hidden>
+      <article class="panel issue" aria-labelledby="request-title">
+        <p id="request-id" class="reference"></p>
+        <h2 id="request-title"></h2>
+        <p id="request-description" class="description"></p>
+        <dl class="metadata">
+          <div><dt>Location</dt><dd id="request-location"></dd></div>
+          <div><dt>Submitted</dt><dd id="request-date"></dd></div>
+          <div><dt>Suggested category</dt><dd id="request-category"></dd></div>
+          <div id="priority-field" hidden><dt>Suggested priority</dt><dd id="request-priority"></dd></div>
+        </dl>
+      </article>
+      <aside class="panel tracking" aria-labelledby="tracking-heading">
+        <h2 id="tracking-heading">Status history</h2>
+        <div class="current"><span>Current status</span><span id="request-status"></span></div>
+        <ol id="timeline"></ol>
+      </aside>
+    </div>
+    <p id="missing-request" class="panel empty" hidden>This request could not be found. Return to My Requests to select a request.</p>
+    <noscript><p class="panel empty">Enable JavaScript to view request details.</p></noscript>
+  </main>
+</body>
+</html>

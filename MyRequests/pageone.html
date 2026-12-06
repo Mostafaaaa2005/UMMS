@@ -1,0 +1,44 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Requests | Campus Operations</title>
+  <link rel="stylesheet" href="requests.css">
+  <script src="../demo-data.js"></script>
+  <script src="requests.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap brand-row">
+      <a class="brand" href="../Dashboard/UMMS/frontend/pages/dashboard.html"><span class="monogram">UM</span><div>Campus Operations<small>University Maintenance Management System</small></div></a>
+      <nav class="app-nav" aria-label="Main">
+        <a href="../Dashboard/UMMS/frontend/pages/dashboard.html">Dashboard</a>
+        <a href="../CreateRequestSource/pages/create-request.html">Create request</a>
+        <a href="pageone.html" aria-current="page">My requests</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="intro">
+      <h1>My Requests</h1>
+      <p>Track the maintenance requests you’ve submitted across campus.</p>
+    </div>
+    <section class="panel" aria-labelledby="list-heading">
+      <div class="toolbar">
+        <div><h2 id="list-heading">Request history</h2><p id="result-count" aria-live="polite"></p></div>
+        <div class="filters">
+          <label>Search requests<input id="search" type="search" placeholder="Search by title or ID"></label>
+          <label>Status<select id="status-filter"><option value="">All statuses</option></select></label>
+        </div>
+      </div>
+      <table>
+        <thead><tr><th scope="col">Request ID</th><th scope="col">Issue</th><th scope="col">Submitted</th><th scope="col">Status</th><th scope="col" class="action-heading">Details</th></tr></thead>
+        <tbody id="request-list"></tbody>
+      </table>
+      <p class="empty" id="empty-list" hidden>No requests match your search or filter.</p>
+      <noscript><p class="empty">Enable JavaScript to view your requests.</p></noscript>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,18 @@
+/* Shared design tokens — Campus Operations (from Prototype Design Standards PDF).
+   Stand-in copy so this page runs on its own; the team's shared file replaces it. */
+:root {
+  --navy: #172B3A;
+  --teal: #176B68;
+  --amber: #E9A23B;
+  --bg: #F4F3EF;
+  --surface: #FFFFFF;
+  --text: #252C32;
+  --muted: #84919A;
+  --line: #DAD8D0;
+  --danger: #B3261E;
+  --danger-bg: #FBEDEC;
+  --ok-bg: #E6F1F0;
+  --font: 'Inter', Arial, sans-serif;
+  --s1: 8px; --s2: 16px; --s3: 24px; --s4: 32px; --s5: 40px; --s6: 48px;
+  --radius: 6px;
+}
